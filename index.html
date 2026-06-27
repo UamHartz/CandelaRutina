@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candela Rutina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                            950: '#172554',
+                        },
+                    },
+                    boxShadow: {
+                        'glow': '0 0 40px rgba(59, 130, 246, 0.3)',
+                        'card': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
+                        'card-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0f172a 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .exercise-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .exercise-card:hover {
+            transform: translateY(-2px);
+        }
+        .progress-bar {
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        .floating-image {
+            position: fixed;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 3px solid rgba(59, 130, 246, 0.3);
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+        .floating-image-1 {
+            top: 20%;
+            left: 2%;
+            width: 150px;
+            animation-delay: 0s;
+        }
+        .floating-image-2 {
+            top: 50%;
+            right: 2%;
+            width: 180px;
+            animation-delay: 2s;
+        }
+        .floating-image-3 {
+            bottom: 15%;
+            left: 5%;
+            width: 140px;
+            animation-delay: 4s;
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(2deg);
+            }
+        }
+        @media (max-width: 768px) {
+            .floating-image {
+                width: 80px !important;
+                opacity: 0.6;
+            }
+            .floating-image-1 {
+                top: 15%;
+                left: 1%;
+            }
+            .floating-image-2 {
+                top: 40%;
+                right: 1%;
+            }
+            .floating-image-3 {
+                bottom: 10%;
+                left: 1%;
+            }
+            .container {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2rem !important;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .floating-image {
+                width: 100px !important;
+            }
+            .floating-image-1 {
+                left: 1%;
+            }
+            .floating-image-2 {
+                right: 1%;
+            }
+            .floating-image-3 {
+                left: 2%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg text-white">
+    <div class="container mx-auto px-4 py-8 max-w-5xl">
+        <!-- Header -->
+        <header class="text-center mb-12 relative">
+            <div class="absolute inset-0 bg-primary-500/10 blur-3xl rounded-full"></div>
+            <div class="relative">
+                <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 bg-gradient-to-br from-primary-500 to-primary-700 rounded-2xl mb-4 sm:mb-6 shadow-glow">
+                    <svg class="w-8 h-8 sm:w-10 sm:h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 sm:mb-4 bg-gradient-to-r from-white via-primary-200 to-primary-400 bg-clip-text text-transparent">
+                    Candela rutina nose sinmas
+                </h1>
+                <p class="text-primary-300 text-lg sm:text-xl font-medium">made by tu primo el apa</p>
+                <div class="mt-4 sm:mt-6 flex items-center justify-center gap-2 text-slate-400 text-xs sm:text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span>chica seria</span>
+                </div>
+            </div>
+        </header>
+
+        <div id="rutina-container" class="space-y-6"></div>
+
+        <!-- Footer -->
+        <footer class="mt-12 sm:mt-20 text-center">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 inline-block">
+                <div class="flex items-center justify-center gap-2 sm:gap-3 mb-3 sm:mb-4">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                    <span class="text-slate-300 font-medium text-sm sm:text-base">deja al pancho ese ya</span>
+                </div>
+                <p class="text-slate-500 text-xs sm:text-sm">© 2026 Candela txotxola</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Images -->
+    <img src="img/gym1.png" alt="Gym 1" class="floating-image floating-image-1">
+    <img src="img/gym2.png" alt="Gym 2" class="floating-image floating-image-2">
+    <img src="img/gym3.png" alt="Gym 3" class="floating-image floating-image-3">
+
+    <script>
+        const rutina = {
+            dia1: {
+                nombre: "DÍA 1: GLÚTEO Y CUADRICEPS",
+                ejercicios: [
+                    { nombre: "Hip trust", peso: "35kg", completado: false },
+                    { nombre: "Prensa", peso: "60kg", completado: false },
+                    { nombre: "Extensión de cuadris", peso: "70kg", completado: false },
+                    { nombre: "Goblet squats", peso: "3x8 con peso + peso corporal al fallo", completado: false },
+                    { nombre: "Búlgaras", peso: "17.5kg", completado: false },
+                    { nombre: "Abductores/aductores", peso: "63-45/43kg", completado: false, opcional: true },
+                ]
+            },
+            dia2: {
+                nombre: "DÍA 2: PECHO, HOMBRO Y TRICEPS",
+                ejercicios: [
+                    { nombre: "Elevaciones laterales (polea)", peso: "4.3kg", completado: false },
+                    { nombre: "Press de hombro (mancuernas)", peso: "10kg", completado: false },
+                    { nombre: "Fondo asistido", peso: "13,6+5kg", completado: false },
+                    { nombre: "Press de pecho (máquina)", peso: "10kg por lado", completado: false, opcional: true },
+                    { nombre: "Aperturas", peso: "29kg", completado: false },
+                    { nombre: "Extensión de tríceps en polea", peso: "15,8kg", completado: false },
+                    { nombre: "Press francés con banco inclinado (mancuernas)", peso: "5kg - 2 series", completado: false },
+                ]
+            },
+            dia3: {
+                nombre: "DÍA 3: GLUTEO Y FEMORAL",
+                ejercicios: [
+                    { nombre: "Hip trust máquina", peso: "35kg", completado: false },
+                    { nombre: "Peso muerto (mancuernas)", peso: "17.5kg", completado: false },
+                    { nombre: "Step up's", peso: "12,5kg / 13,8kg", completado: false },
+                    { nombre: "Femoral sentado", peso: "36-39kg", completado: false },
+                    { nombre: "Hipertensiones", peso: "20kg", completado: false, opcional: true },
+                    { nombre: "Abductores/aductores", peso: "63-45/43kg (alternando)", completado: false },
+                    { nombre: "Gemelo", peso: "131kg", completado: false },
+                ]
+            },
+            dia4: {
+                nombre: "DÍA 4: ESPALDA Y BICEPS",
+                ejercicios: [
+                    { nombre: "Remo unilateral sentado", peso: "20kg x 6", completado: false },
+                    { nombre: "Dominadas", peso: "3 (4 con ayuda)", completado: false },
+                    { nombre: "Jalón al pecho", peso: "39kg", completado: false },
+                    { nombre: "Remo sentado polea", peso: "32kg", completado: false },
+                    { nombre: "Curl con barra", peso: "15kg", completado: false },
+                    { nombre: "Curl inclinado con mancuernas", peso: "6kg", completado: false },
+                    { nombre: "Curl en banco scott", peso: "7,5kg - 4x8", completado: false, opcional: true },
+                ]
+            }
+        };
+
+        let expandedDay = null;
+
+        function calcularProgreso(ejercicios) {
+            const completados = ejercicios.filter(e => e.completado).length;
+            const total = ejercicios.length;
+            return Math.round((completados / total) * 100);
+        }
+
+        function toggleCompletado(diaKey, index) {
+            rutina[diaKey].ejercicios[index].completado = !rutina[diaKey].ejercicios[index].completado;
+            render();
+        }
+
+        function toggleExpanded(diaKey) {
+            expandedDay = expandedDay === diaKey ? null : diaKey;
+            render();
+        }
+
+        function render() {
+            const container = document.getElementById('rutina-container');
+            const dias = ['dia1', 'dia2', 'dia3', 'dia4'];
+            
+            container.innerHTML = dias.map((diaKey, index) => {
+                const dia = rutina[diaKey];
+                const progreso = calcularProgreso(dia.ejercicios);
+                const isExpanded = expandedDay === diaKey;
+                const delay = index * 100;
+
+                return `
+                    <div class="glass-card rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg animate-fade-in" style="animation-delay: ${delay}ms">
+                        <button
+                            onclick="toggleExpanded('${diaKey}')"
+                            class="w-full p-4 sm:p-6 flex items-center justify-between hover:bg-white/5 transition-all duration-300 cursor-pointer group"
+                        >
+                            <div class="flex items-center gap-3 sm:gap-5">
+                                <div class="relative">
+                                    <div class="w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-primary-500 to-primary-700 rounded-xl sm:rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-glow transition-shadow duration-300">
+                                        <svg class="w-6 h-6 sm:w-7 sm:h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 bg-primary-500 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold text-white shadow-lg">
+                                        ${dia.ejercicios.length}
+                                    </div>
+                                </div>
+                                <div class="text-left flex-1">
+                                    <h2 class="text-base sm:text-xl font-bold text-white group-hover:text-primary-300 transition-colors">${dia.nombre}</h2>
+                                    <p class="text-xs sm:text-sm text-slate-400">${dia.ejercicios.filter(e => e.completado).length} de ${dia.ejercicios.length} completados</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 sm:gap-5">
+                                <div class="text-right">
+                                    <div class="flex items-baseline justify-end gap-1">
+                                        <span class="text-2xl sm:text-3xl font-extrabold text-primary-400">${progreso}</span>
+                                        <span class="text-base sm:text-lg text-primary-400">%</span>
+                                    </div>
+                                    <p class="text-[10px] sm:text-xs text-slate-500 uppercase tracking-wider hidden sm:block">Progreso</p>
+                                </div>
+                                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/5 flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                                    ${isExpanded ? 
+                                        '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-primary-400 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"></path></svg>' :
+                                        '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>'
+                                    }
+                                </div>
+                            </div>
+                        </button>
+
+                        ${isExpanded ? `
+                            <div class="px-4 sm:px-6 pb-4 sm:pb-6 border-t border-white/10 animate-fade-in">
+                                <div class="mt-4 sm:mt-6 mb-6 sm:mb-8">
+                                    <div class="flex justify-between items-end mb-2">
+                                        <span class="text-xs sm:text-sm text-slate-400">Progreso del día</span>
+                                        <span class="text-xs sm:text-sm font-semibold text-primary-400">${progreso}%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-700/50 rounded-full h-2 sm:h-3 overflow-hidden">
+                                        <div class="progress-bar bg-gradient-to-r from-primary-500 via-primary-400 to-primary-300 h-2 sm:h-3 rounded-full shadow-lg" style="width: ${progreso}%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2 sm:space-y-3">
+                                    ${dia.ejercicios.map((ejercicio, index) => `
+                                        <div
+                                            onclick="toggleCompletado('${diaKey}', ${index})"
+                                            class="exercise-card p-3 sm:p-5 rounded-xl sm:rounded-2xl border cursor-pointer ${
+                                                ejercicio.completado
+                                                    ? 'bg-gradient-to-r from-green-500/10 to-emerald-500/10 border-green-500/30 shadow-lg'
+                                                    : 'bg-white/5 border-white/10 hover:bg-white/10 hover:border-primary-500/30'
+                                            } ${ejercicio.opcional ? 'opacity-75' : ''}"
+                                        >
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex items-center gap-3 sm:gap-4">
+                                                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center ${
+                                                        ejercicio.completado
+                                                            ? 'bg-green-500/20'
+                                                            : 'bg-white/10'
+                                                    }">
+                                                        ${ejercicio.completado ?
+                                                            '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>' :
+                                                            '<svg class="w-4 h-4 sm:w-5 sm:h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>'
+                                                        }
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <p class="font-semibold ${ejercicio.completado ? 'text-green-300 line-through' : 'text-white'} text-sm sm:text-lg">
+                                                            ${ejercicio.nombre}
+                                                            ${ejercicio.opcional ? '<span class="ml-2 text-[10px] sm:text-xs font-medium text-slate-500 bg-slate-700/50 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-full">Opcional</span>' : ''}
+                                                        </p>
+                                                        <div class="flex items-center gap-2 mt-1">
+                                                            <span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] sm:text-xs font-medium ${
+                                                                ejercicio.completado
+                                                                    ? 'bg-green-500/20 text-green-300'
+                                                                    : 'bg-primary-500/20 text-primary-300'
+                                                            }">
+                                                                ${ejercicio.peso}
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="w-5 h-5 sm:w-6 sm:h-6 rounded-full border-2 ${
+                                                    ejercicio.completado
+                                                        ? 'border-green-500 bg-green-500'
+                                                        : 'border-slate-600'
+                                                } flex items-center justify-center flex-shrink-0">
+                                                    ${ejercicio.completado ?
+                                                        '<svg class="w-3 h-3 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>' :
+                                                        ''
+                                                    }
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        render();
+    </script>
+</body>
+</html>
